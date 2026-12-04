@@ -21,12 +21,12 @@ export default function AboutHero() {
       </div>
 
       <div className="about-hero__content">
-        <h1 className="about-hero__heading">Designer. Developer. Storyteller.</h1>
+        <h1 className="about-hero__heading">IT Support. Development. Design.</h1>
         <p className="about-hero__text">
-          I'm Danish Saini - a 23-year-old UX/UI Designer and Frontend Developer currently
-          completing my BSc in Computer Science at De Montfort University Dubai. I've lived and
-          worked across three countries, built products from scratch, written a memoir, and I'm
-          just getting started.
+          I'm Danish Saini, a technology professional working at the intersection of IT support,
+          frontend development and UI/UX design. My experience includes first-line technical support,
+          Salto access control, AV equipment and responsive web application development. I am most
+          interested in practical technology solutions that make systems easier to use and support.
         </p>
         <div className="about-hero__actions">
           <a href="/projects" className="btn btn-primary">View My Work</a>

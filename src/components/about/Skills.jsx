@@ -16,16 +16,39 @@ const GAP   = 2.8  // degrees of gap on each side of each segment
 // ── Skills ──────────────────────────────────────────────
 // First 5 = dev (purple, right side). Last 5 = design (teal, left side).
 const SKILLS = [
-  { id: 'react',    label: 'React',        sub: 'v18 · hooks',      cat: 'v' },
-  { id: 'ts',       label: 'TypeScript',   sub: 'strict mode',      cat: 'v' },
-  { id: 'node',     label: 'Node.js',      sub: 'express APIs',     cat: 'v' },
-  { id: 'html',     label: 'HTML + CSS',   sub: 'semantic markup',  cat: 'v' },
-  { id: 'git',      label: 'Git',          sub: 'version control',  cat: 'v' },
-  { id: 'figma',    label: 'Figma',        sub: 'interface design', cat: 'd' },
-  { id: 'systems',  label: 'Design Sys.',  sub: 'scalable tokens',  cat: 'd' },
-  { id: 'research', label: 'UX Research',  sub: 'user testing',     cat: 'd' },
-  { id: 'wire',     label: 'Wireframing',  sub: 'lo-fi to hi-fi',   cat: 'd' },
-  { id: 'proto',    label: 'Prototyping',  sub: 'clickable flows',  cat: 'd' },
+  { id: 'react',    label: 'React',        sub: 'responsive apps',      cat: 'v' },
+  { id: 'ts',       label: 'TypeScript',   sub: 'type-safe UI',         cat: 'v' },
+  { id: 'node',     label: 'Node.js',      sub: 'Express & SQLite',      cat: 'v' },
+  { id: 'html',     label: 'HTML + CSS',   sub: 'responsive web',       cat: 'v' },
+  { id: 'git',      label: 'Git',          sub: 'version control',      cat: 'v' },
+  { id: 'figma',    label: 'Figma',        sub: 'interface design',     cat: 'd' },
+  { id: 'systems',  label: 'IT Systems',   sub: 'Salto & Microsoft 365',cat: 'd' },
+  { id: 'research', label: 'UX Research',  sub: 'usability testing',    cat: 'd' },
+  { id: 'wire',     label: 'First-Line',   sub: 'technical support',     cat: 'd' },
+  { id: 'proto',    label: 'Troubleshooting',sub: 'hardware & software', cat: 'd' },
+]
+
+const SKILL_CATEGORIES = [
+  {
+    title: 'IT Support & Troubleshooting',
+    items: ['Windows 10/11', 'Hardware Troubleshooting', 'Software Troubleshooting', 'Peripheral Configuration', 'End-User Support', 'First-Line Technical Support'],
+  },
+  {
+    title: 'IT Systems & Operations',
+    items: ['Salto Access Control', 'Microsoft 365', 'IT Inventory Management', 'Technical Documentation', 'AV Equipment Support', 'Microsoft Intune — foundational knowledge'],
+  },
+  {
+    title: 'Networking & Infrastructure',
+    items: ['Networking Fundamentals', 'Connectivity Troubleshooting', 'Computer Systems', 'Server Infrastructure — foundational knowledge'],
+  },
+  {
+    title: 'Web Development',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'WordPress', 'Git'],
+  },
+  {
+    title: 'UI/UX Design',
+    items: ['Figma', 'Wireframing', 'Prototyping', 'User Research', 'Usability Testing', 'User-Centred Design'],
+  },
 ]
 
 const N   = SKILLS.length  // 10
@@ -149,16 +172,15 @@ export default function Skills() {
     return () => mq.removeEventListener('change', update)
   }, [])
 
-  // Auto-tour: on touch devices the spotlight walks the wheel on its own,
-  // starting once the wheel scrolls into view. Pauses while the user holds
-  // a selection; skipped entirely for reduced-motion users.
+  // Live spotlight: the wheel remains fully visible, while one petal pulses.
+  // Hover pauses the tour; touch taps hold a selection briefly.
   useEffect(() => {
-    if (!isTouch || !inView || hovered !== null) return
+    if (!inView || hovered !== null) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     setAutoIdx(i => (i === null ? 0 : i))
-    const id = setInterval(() => setAutoIdx(i => (i === null ? 0 : (i + 1) % N)), 1500)
+    const id = setInterval(() => setAutoIdx(i => (i === null ? 0 : (i + 1) % N)), 1800)
     return () => clearInterval(id)
-  }, [isTouch, inView, hovered])
+  }, [inView, hovered])
 
   useEffect(() => () => clearTimeout(holdTimer.current), [])
 
@@ -170,7 +192,7 @@ export default function Skills() {
     holdTimer.current = setTimeout(() => setHovered(null), 1500)
   }
 
-  const displayIdx = hovered !== null ? hovered : (isTouch ? autoIdx : null)
+  const displayIdx = hovered !== null ? hovered : autoIdx
   const active = displayIdx !== null ? SKILLS[displayIdx] : null
 
   return (
@@ -181,7 +203,7 @@ export default function Skills() {
         <div className="skills__wheel-wrap">
           <div className="wheel-frame">
             <svg
-              className={`wheel${displayIdx !== null ? ' wheel--hovering' : ''}`}
+              className={`wheel${hovered !== null ? ' wheel--hovering' : ''}${autoIdx !== null && hovered === null ? ' wheel--live' : ''}`}
               viewBox="0 0 650 650"
               aria-label="Skills wheel"
             >
@@ -219,6 +241,20 @@ export default function Skills() {
               {/* Centre hub (reduced by 20% for better icon visibility) */}
               <circle cx={CX} cy={CY} r={Math.round((R_IN + 8) * 0.8)} className="wheel__hub" />
 
+              <g className="wheel__center-svg" textAnchor="middle">
+                {active ? (
+                  <>
+                    <text x={CX} y={CY - 8} className="wheel__center-skill-svg">{active.label}</text>
+                    <text x={CX} y={CY + 24} className="wheel__center-desc-svg">{active.sub}</text>
+                  </>
+                ) : (
+                  <>
+                    <text x={CX} y={CY - 12} className="wheel__center-title-svg">The</text>
+                    <text x={CX} y={CY + 28} className="wheel__center-title-svg wheel__center-title-svg--accent">Toolkit.</text>
+                  </>
+                )}
+              </g>
+
               {/* ── Hit layer: static invisible copies of each segment.
                     They never move, so hover can't jitter or flicker. ── */}
               {SKILLS.map((skill, i) => (
@@ -238,23 +274,22 @@ export default function Skills() {
               ))}
             </svg>
 
-            {/* HTML centre label — real pixel type, doesn't shrink with the SVG */}
-            <div className="wheel__center" aria-hidden="true">
-              <div className={`wheel__center-default${active ? ' is-hidden' : ''}`}>
-                <span className="wheel__center-title">The</span>
-                <span className="wheel__center-title wheel__center-title--accent">Toolkit.</span>
-              </div>
-              <div className={`wheel__center-active${active ? ' is-shown' : ''}`}>
-                <span className="wheel__center-skill">{active?.label ?? ''}</span>
-                <span className="wheel__center-desc">{active?.sub ?? ''}</span>
-              </div>
+            <div className="skills__categories" aria-label="Skills by category">
+              {SKILL_CATEGORIES.map((category) => (
+                <section className="skills__category" key={category.title}>
+                  <h3 className="skills__category-title">{category.title}</h3>
+                  <ul className="skills__category-list">
+                    {category.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+              ))}
             </div>
-          </div>
 
-          {/* Screen reader list */}
-          <ul className="sr-only">
-            {SKILLS.map(s => <li key={s.id}>{s.label}: {s.sub}</li>)}
-          </ul>
+            {/* Screen reader list */}
+            <ul className="sr-only">
+              {SKILLS.map(s => <li key={s.id}>{s.label}: {s.sub}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

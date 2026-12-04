@@ -3,7 +3,7 @@ export const PROJECTS = [
     name: 'LearningZone Redesign',
     slug: 'learningzone-redesign',
     path: '/projects/learningzone',
-    description: "Full stack redesign of DMU's student portal — React, TypeScript, Node.js, JWT auth, SQLite.",
+    description: 'Redesigning a university student portal around clearer navigation and usability, then validating the concept with a working full-stack application.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite'],
     links: [
       { label: 'Behance', href: 'https://www.behance.net/gallery/250928899/LearningZone-Redesign-Project' },
@@ -14,7 +14,7 @@ export const PROJECTS = [
     name: 'FindMyTutor',
     slug: 'findmytutor',
     path: '/projects/findmytutor',
-    description: 'End-to-end UX case study for a tutor scheduling app — research, wireframes, design system, hi-fi prototype.',
+    description: 'Improving the process of discovering, evaluating and booking tutors through research, information architecture, a design system and a clickable prototype.',
     stack: ['Figma', 'UX Research', 'Design Systems', 'Prototyping'],
     links: [
       { label: 'Behance', href: 'https://www.behance.net/gallery/250146041/FindMyTutor-A-Tutor-Scheduling-App' },
@@ -24,7 +24,7 @@ export const PROJECTS = [
     name: 'Little Lemon Restaurant',
     slug: 'little-lemon-restaurant',
     path: '/projects/littlelemon',
-    description: 'Multi-page React web app — menu, reservations, cart, order tracking. Meta Frontend capstone.',
+    description: 'A responsive restaurant experience covering menu browsing, table reservations, persistent cart state and order tracking across multiple pages.',
     stack: ['React', 'JavaScript', 'CSS', 'React Router'],
     links: [
       { label: 'Live', href: 'https://littlelemonrestaurantproj.netlify.app' },

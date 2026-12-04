@@ -12,7 +12,7 @@ import ScrollBackground from '../components/ScrollBackground'
 import lenis from '../lib/lenis'
 
 export default function Home() {
-  useDocumentTitle('Danish Saini — UX/UI Designer & Frontend Developer')
+  useDocumentTitle('Danish Saini — IT Support, Frontend Development & UI/UX Design')
 
   const activeSection = useScrollBackground()
 

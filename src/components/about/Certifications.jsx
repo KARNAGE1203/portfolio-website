@@ -5,7 +5,7 @@ const CERTIFICATIONS = [
   {
     degree: 'Meta Frontend Development Professional Certificate',
     org: 'Meta / Coursera',
-    period: '2025',
+    period: '2026',
     details: [],
   },
   {

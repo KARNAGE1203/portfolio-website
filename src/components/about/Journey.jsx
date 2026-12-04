@@ -13,14 +13,14 @@ const NODES = [
     text: 'Three years of survival jobs, a Computer Information Systems diploma from KPU, a broken immigration dream, and the most formative chapter of my life. I came back different.',
   },
   {
-    location: 'Dubai & India',
+    location: 'Dubai',
     period: '2025–Present',
-    text: 'Splitting time between Dubai and India. BSc Computer Science at DMU Dubai, three deployed projects, a published memoir, and a career that\'s just beginning.',
+    text: 'Pursuing BSc (Hons) Computer Science at DMU Dubai while gaining practical experience in IT support, access control, AV support, frontend development and UI/UX design.',
   },
   {
     location: "What's Next",
-    period: '2026',
-    text: 'Full-time in my field. Building products that matter. Still writing.',
+    period: '2026–2027',
+    text: 'Early-career roles across IT support, frontend development and UX/UI — with an interest in practical solutions that connect systems and people.',
     current: true,
   },
 ]

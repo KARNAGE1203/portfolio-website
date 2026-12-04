@@ -64,15 +64,15 @@ export default function Hero() {
           <p className="hero-greeting">Hi, I'm</p>
           <h1 className="hero-name">Danish Saini</h1>
           <p className="hero-tagline">
-            <span className="hero-tagline__design">I design it.</span>{' '}
-            <span className="hero-tagline__build">I build it.</span>
+            <span className="hero-tagline__design">IT Support.</span>{' '}
+            <span className="hero-tagline__build">Digital Experiences.</span>
           </p>
           <p className="hero-desc">
-            UX/UI designer and frontend developer. Based in Dubai. I write things, too.
+            IT Support | Frontend Development | UI/UX Design. Based in Dubai, with practical experience supporting users and building responsive digital experiences.
           </p>
           <div className="hero-avail">
             <span className="hero-avail__dot" aria-hidden="true" />
-            Available Sep 2026
+            Open to IT Support &amp; Technology Roles
           </div>
           <div className="hero-actions">
             <a href="#projects" className="btn btn-primary" onClick={scrollToProjects}>

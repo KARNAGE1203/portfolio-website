@@ -9,7 +9,7 @@ import BookCta from '../components/about/BookCta'
 import Contact from '../components/Contact'
 
 export default function About() {
-  useDocumentTitle('About — Danish Saini')
+  useDocumentTitle('About — IT Support, Frontend Development & UI/UX Design')
 
   return (
     <main>

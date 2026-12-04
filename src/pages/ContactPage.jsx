@@ -55,8 +55,8 @@ export default function ContactPage() {
               </span>
               <h2 className="contact-item__title">Recruiter or Hiring Manager</h2>
               <p className="contact-item__desc">
-                You've seen the work. You want to talk about a role. Available from September
-                2026 for part-time and hybrid roles in Dubai.
+                Interested in my experience? I am open to entry-level IT support, frontend development
+                and UI/UX opportunities in Dubai and through suitable hybrid arrangements.
               </p>
               <div className="contact-item__actions">
                 <a

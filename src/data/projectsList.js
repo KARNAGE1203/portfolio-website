@@ -3,7 +3,7 @@ export const PROJECTS_LIST = [
     number: '01',
     slug: 'learningzone',
     name: 'LearningZone Redesign',
-    description: "Full stack redesign of DMU's student portal.",
+    description: "A research-led redesign of DMU's student portal, developed as a working full-stack application.",
     role: 'Solo Designer & Developer',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite'],
     image: '/img/LearningZone Redesign Screenshots/Dashboard Page.png',
