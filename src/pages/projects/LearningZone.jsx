@@ -59,17 +59,17 @@ export default function LearningZone() {
         {
           label: 'Dashboard',
           lofi: '/img/LearningZone Redesign Screenshots/Dashboard_Lofi.webp',
-          hifi: '/img/LearningZone Redesign Screenshots/Dashboard Page.png',
+          hifi: '/img/LearningZone Redesign Screenshots/Dashboard Page.webp',
         },
         {
           label: 'Home',
           lofi: '/img/LearningZone Redesign Screenshots/Home_Lofi.webp',
-          hifi: '/img/LearningZone Redesign Screenshots/Home Page.png',
+          hifi: '/img/LearningZone Redesign Screenshots/Home Page.webp',
         },
         {
           label: 'Course Info',
           lofi: '/img/LearningZone Redesign Screenshots/Course Info_Lofi.webp',
-          hifi: '/img/LearningZone Redesign Screenshots/Course Info Page.png',
+          hifi: '/img/LearningZone Redesign Screenshots/Course Info Page.webp',
         },
       ]}
       beforeAfter={[

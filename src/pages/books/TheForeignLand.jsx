@@ -6,8 +6,8 @@ import { toWebp } from '../../utils/image'
 import './TheForeignLand.css'
 
 const GUMROAD_URL = 'https://danishsaini12.gumroad.com/l/tazts'
-const COVER = '/img/The Foreign Land Y1 Cover.png'
-const AUTHOR_PHOTO = '/img/The Foreign Land Y1 Cover.png'
+const COVER = '/img/The Foreign Land Y1 Cover.webp'
+const AUTHOR_PHOTO = '/img/The Foreign Land Y1 Cover.webp'
 
 const PULL_QUOTES = [
   {

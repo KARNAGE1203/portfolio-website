@@ -547,7 +547,7 @@ export default function ProjectPage({
           </div>
 
           <div className="project-hero__image fade-up" style={{ animationDelay: '0.2s' }}>
-            <img src={heroImage} alt={name} loading="eager" decoding="async" />
+            <img src={heroImage} alt={name} loading="eager" decoding="async" fetchPriority="high" />
           </div>
         </div>
       </section>

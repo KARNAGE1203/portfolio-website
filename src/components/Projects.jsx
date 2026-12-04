@@ -2,7 +2,6 @@ import './Projects.css'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PROJECTS } from '../data/projects'
-import { toWebp } from '../utils/image'
 
 function ProjectVisual({ name, slug }) {
   const [hasImage, setHasImage] = useState(true)
@@ -11,10 +10,12 @@ function ProjectVisual({ name, slug }) {
     <div className="project-visual">
       {hasImage ? (
         <img
-          src={toWebp(`/img/projects/${slug}.png`)}
+          src={`/img/projects/${slug}.webp`}
           alt={name}
           loading="lazy"
           decoding="async"
+          width="1254"
+          height="1254"
           onError={() => setHasImage(false)}
         />
       ) : (

@@ -8,7 +8,7 @@ export default function AboutHero() {
       <PageHeroMarquee word="About" />
       <div className="about-hero__photo">
         <img
-          src={toWebp('/img/danish-portrait.jpg')}
+          src="/img/danish-portrait.webp"
           alt="Danish Saini"
           onError={(event) => {
             event.currentTarget.style.display = 'none'

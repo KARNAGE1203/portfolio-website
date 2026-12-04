@@ -6,7 +6,7 @@ import PageHeroMarquee from '../components/PageHeroMarquee'
 import './Books.css'
 
 const GUMROAD_URL = 'https://danishsaini12.gumroad.com/l/tazts'
-const BOOK1_COVER = '/img/The Foreign Land Y1 Cover.png'
+const BOOK1_COVER = '/img/The Foreign Land Y1 Cover.webp'
 
 function BookCard({ children, className = '' }) {
   const [ref, inView] = useInView({ threshold: 0.15 })
